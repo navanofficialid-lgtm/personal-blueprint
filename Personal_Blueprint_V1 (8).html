@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Personal Blueprint membantu mengenali kecenderungan diri dalam kepribadian, pola berpikir, emosi, perilaku, dan hubungan.">
+<title>Personal Blueprint by Surya Pratama</title>
+<style>
+:root{--ink:#202936;--muted:#687585;--line:#e2e7ed;--paper:#fff;--bg:#f3f5f7;--navy:#243b53;--soft:#edf2f7;--accent:#647f9b;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(920px,100%);margin:auto;padding:22px 16px 56px}.hero{background:var(--navy);color:#fff;border-radius:22px;padding:34px 30px;margin-bottom:18px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;opacity:.8}.hero h1{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-.04em;margin:12px 0}.hero p{max-width:600px;color:#e3eaf1;margin:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:14px 0;box-shadow:0 4px 18px #1d31450a}h2{font-size:23px;line-height:1.25;margin:0 0 8px}h3{font-size:17px;margin:20px 0 4px}.muted{color:var(--muted)}.small{font-size:13px}.eyebrow-dark{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}.field{display:block;margin:14px 0}.field span{display:block;font-weight:650;margin-bottom:6px}.field input{width:100%;max-width:440px;padding:12px 13px;border:1px solid #cbd4de;border-radius:10px;font:inherit}.notice{background:#f6f8fa;border-left:3px solid #9baaba;padding:12px 14px;border-radius:5px;color:#566271;font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#e9eef3;color:var(--ink)}button:disabled{opacity:.38;cursor:not-allowed}.hidden{display:none!important}.progress{height:8px;border-radius:20px;background:#e8edf1;overflow:hidden;margin:14px 0 6px}.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}.q{padding:16px 0;border-top:1px solid var(--line)}.q:first-child{border-top:0}.qtext{font-weight:570;margin-bottom:11px}.choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.choice{border:1px solid #d6dde5;border-radius:10px;padding:9px 4px;text-align:center;background:#fff;font-size:12px;line-height:1.25;cursor:pointer}.choice input{display:block;margin:0 auto 6px;accent-color:var(--navy)}.choice:has(input:checked){background:var(--soft);border-color:var(--navy)}.dim-intro{margin:0 0 6px}.score-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.score{font-weight:750;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}.meter{height:8px;border-radius:20px;background:#e9edf1;overflow:hidden;margin:7px 0 10px}.meter i{display:block;height:100%;background:#728ba5}.facet{padding:14px 0;border-top:1px solid var(--line)}.facet:first-of-type{border-top:0}.tag{display:inline-block;padding:4px 9px;background:var(--soft);border-radius:30px;font-size:12px;color:#344b63}.reflection{padding:12px 0;border-top:1px solid var(--line)}.reflection:first-child{border-top:0}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}.print-only{display:none}
+@media(max-width:600px){.wrap{padding:12px 10px 38px}.hero{padding:26px 21px;border-radius:17px}.card{padding:17px}.choices{gap:4px}.choice{font-size:10px;padding:8px 1px}.choice input{margin-bottom:5px}}
+@media print{body{background:#fff}.wrap{width:100%;padding:0}.hero{border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.actions,#intro,#survey{display:none!important}.card{box-shadow:none;break-inside:avoid}.result{display:block!important}.print-only{display:block}}
+
+/* Revised comfortable interface */
+:root{--bg:#f2f4f7;--navy:#263b52;--accent:#7189a2;--line:#e5e9ee;--soft:#f0f4f8}
+.wrap{max-width:860px;padding:28px 20px 64px}.hero{padding:42px 38px;border-radius:24px;margin-bottom:22px;background:linear-gradient(135deg,#23384f,#405a73)}
+.hero h1{letter-spacing:-.045em}.hero p{font-size:17px;line-height:1.65}.card{padding:26px;margin:16px 0;border-radius:18px;box-shadow:0 8px 26px rgba(28,44,62,.045)}
+#survey{background:transparent}.survey-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 25px 14px;margin:0 0 12px;box-shadow:0 8px 26px rgba(28,44,62,.035)}
+.survey-top h2{margin:7px 0 4px}.survey-top p{margin:0}.page-pill{background:var(--soft);color:#354b62;border-radius:30px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+#survey>.progress,#survey>#progressText{margin-left:4px;margin-right:4px}.scale-guide{display:flex;flex-wrap:wrap;gap:8px 16px;padding:13px 16px;margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}.scale-guide b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--navy);margin-right:4px}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px;margin:10px 0;box-shadow:0 3px 12px rgba(28,44,62,.025)}.q:first-child{border-top:1px solid var(--line)}.qtext{font-weight:600;line-height:1.5;margin-bottom:13px}.choices{gap:9px}.choice{display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #dce2e9;border-radius:10px;padding:10px 4px;min-height:43px;background:#fff;font-size:13px;font-weight:650;color:#536274}.choice input{margin:0;accent-color:var(--navy)}.choice:has(input:checked){background:#edf3f8;border-color:#49647f;color:#243b53;box-shadow:inset 0 0 0 1px #49647f}
+.actions{margin-top:20px;justify-content:space-between}.actions button{min-width:116px;padding:13px 20px}.primary{background:#263b52}.secondary{background:#edf1f5}.field input{max-width:520px;background:#fff}.notice{line-height:1.55}.result .card{padding:25px}.result .facet{padding:18px 0}.result .facet p{line-height:1.65}.score{font-size:25px}.facet-desc{font-size:13px;color:#687585;line-height:1.55;margin:7px 0 12px}.profile-level{display:inline-block;background:#edf2f7;color:#344b63;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:750;margin:4px 0 7px}.profile-text{font-weight:600;color:#33485f;line-height:1.65;margin:5px 0 12px}.profile-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.profile-columns>div{background:#f6f8fa;border:1px solid #e7ebf0;border-radius:12px;padding:13px}.profile-columns strong{font-size:13px;color:#344b63}.profile-columns p{font-size:13px;color:#5b6673;line-height:1.6;margin:6px 0 0}.consult-card{background:linear-gradient(145deg,#f5f7f9,#fff);border-color:#dce3ea}.consult-card h2{max-width:600px}.consult-sign{margin-top:16px;font-weight:750;color:#2b4057}.consult-sign span{display:block;font-size:12px;font-weight:450;color:var(--muted)}
+.report-summary{background:#f6f8fa;border:1px solid #e4e9ef;border-radius:14px;padding:18px;margin:18px 0}.report-summary h3{margin:0 0 8px}.summary-group{margin-top:12px}.summary-group strong{font-size:13px;color:#344b63}.summary-group ul{margin:6px 0 0;padding-left:20px;color:#566474}.score-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.score-guide>div{background:#f6f8fa;border:1px solid #e7ebf0;border-radius:10px;padding:10px}.score-guide strong{display:block;font-size:13px;color:#344b63}.score-guide span{display:block;font-size:12px;color:#687585;line-height:1.5;margin-top:3px}.dimension-reflection{margin-top:18px;padding:16px 18px;background:#f7f9fb;border:1px solid #e5eaf0;border-radius:13px}.dimension-reflection h3{margin:0 0 7px}.dimension-reflection ol{margin:5px 0 0;padding-left:21px;color:#536274}.dimension-reflection li{padding:4px 0}.saved-note{font-size:12px;color:#687585;margin:8px 0 0}
+@media(max-width:600px){.score-guide{grid-template-columns:1fr}.report-summary{padding:15px}.dimension-reflection{padding:14px}}
+@media(max-width:600px){.wrap{padding:12px 11px 42px}.hero{padding:28px 22px}.card{padding:18px}.survey-top{padding:18px 17px 13px}.scale-guide{gap:7px 10px;padding:11px;font-size:11px}.q{padding:14px 12px}.choices{gap:5px}.choice{min-height:42px;padding:8px 1px;font-size:12px}.choice input{width:14px;height:14px}.actions button{min-width:0;flex:1}.result .card{padding:19px}.profile-columns{grid-template-columns:1fr;gap:8px}}
+@media print{.consult-card{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+
+/* Introduction and fully labelled response options */
+.intro-card{padding:30px 32px}
+.intro-card>h2{font-size:clamp(25px,4vw,34px);line-height:1.28;letter-spacing:-.025em;max-width:760px;margin:10px 0 14px}
+.intro-lead{font-size:17px;line-height:1.7;color:#43566b;max-width:740px}
+.intro-section{padding:17px 0;border-top:1px solid var(--line)}
+.intro-section h3{margin:0 0 6px;font-size:17px}
+.intro-section p{margin:5px 0;color:#566474}
+.benefit-list{padding-left:22px;margin:9px 0;color:#566474}
+.benefit-list li{padding:3px 0}
+.brand-panel{background:#f1f4f7;border:1px solid #e0e6ec;border-radius:15px;padding:19px 21px;margin:17px 0}
+.brand-panel p{margin:8px 0;color:#536274}
+.brand-sign{font-weight:750;color:#2b4057;margin-top:14px}
+.brand-sign span{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.start-meta{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.start-meta span,.start-meta strong{font-size:12px;border-radius:30px;padding:6px 11px;background:#edf2f7;color:#40566e}
+.choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:75px;padding:9px 5px;text-align:center}
+.choice input{margin:0 0 2px}
+.choice-num{font-size:16px;font-weight:800;color:#263b52;line-height:1}
+.choice-label{font-size:11px;font-weight:600;line-height:1.25;color:#536274;overflow-wrap:anywhere}
+.choice:has(input:checked) .choice-label,.choice:has(input:checked) .choice-num{color:#243b53}
+@media(max-width:600px){.intro-card{padding:21px 18px}.intro-lead{font-size:15px}.brand-panel{padding:16px}.choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.choice{min-height:67px;padding:8px 5px}.choice:last-child{grid-column:1 / -1}.choice-label{font-size:12px}}
+/* V1.5 — visual refinement: warm editorial palette, clearer hierarchy, calmer rhythm */ — visual refinement: warm editorial palette, clearer hierarchy, calmer rhythm */
+:root{
+ --ink:#25312f;--muted:#697773;--line:#e6e5dc;--paper:#fffefa;--bg:#f4f2ec;
+ --navy:#203c38;--soft:#edf2ed;--accent:#a87950;--radius:20px;
+}
+body{background:linear-gradient(180deg,#eeeee7 0,#f6f4ee 360px,#f4f2ec 100%);color:var(--ink)}
+.wrap{max-width:900px;padding:34px 22px 76px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:48px 44px 45px;border-radius:28px;margin-bottom:24px;background:linear-gradient(118deg,#1d3935 0%,#294b45 58%,#49665a 100%);box-shadow:0 18px 42px rgba(31,57,51,.16)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(235,224,199,.18);border-radius:50%;pointer-events:none}
+.hero:before{width:340px;height:340px;right:-95px;top:-175px;box-shadow:0 0 0 24px rgba(235,224,199,.035),0 0 0 52px rgba(235,224,199,.025)}
+.hero:after{width:210px;height:210px;right:40px;bottom:-160px;background:rgba(215,185,145,.07)}
+.hero .eyebrow{color:#d9c7a9;letter-spacing:.2em;font-weight:700}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(42px,8vw,66px);letter-spacing:-.045em;line-height:.98;margin:17px 0 18px}
+.hero p{color:#e2e9e2;font-size:17px;max-width:560px;line-height:1.7}
+.card{background:var(--paper);border:1px solid rgba(218,218,206,.9);border-radius:21px;padding:29px;margin:18px 0;box-shadow:0 10px 30px rgba(49,57,47,.045)}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em;font-size:clamp(24px,4vw,31px);line-height:1.22;color:#263c36}
+h3{font-weight:700;color:#344b43}
+.eyebrow-dark{color:#9a7655;letter-spacing:.16em;font-size:10px}
+.intro-card{padding:34px 38px}
+.intro-card>h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.5vw,39px);line-height:1.2;max-width:740px;color:#263c36;margin:13px 0 16px}
+.intro-lead{font-size:17px;line-height:1.8;color:#52635b;max-width:730px}
+.intro-section{padding:20px 0;border-top:1px solid #e9e7df}
+.intro-section h3{font-size:16px;letter-spacing:.01em;margin:0 0 8px}
+.intro-section p,.benefit-list{color:#596760;line-height:1.75}
+.benefit-list li{padding:4px 0}
+.brand-panel{position:relative;background:linear-gradient(135deg,#f0f2eb,#f8f5ed);border:1px solid #e2e4d9;border-radius:17px;padding:22px 24px;margin:22px 0}
+.brand-panel:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:5px;background:#a87950}
+.brand-panel p{line-height:1.75;color:#526159}
+.brand-sign{color:#29453d}
+.brand-sign span{line-height:1.6}
+.field input{border:1px solid #d8ddd4;border-radius:12px;background:#fffefa;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+.field input:focus{outline:none;border-color:#718c7b;box-shadow:0 0 0 3px rgba(113,140,123,.15)}
+.start-meta span,.start-meta strong{background:#edf1e9;color:#425b4e;padding:7px 13px}
+.notice{background:#f5f5ef;border-left:3px solid #a87950;color:#65716a;border-radius:8px;line-height:1.7;padding:14px 16px}
+button{border-radius:12px;transition:transform .15s,box-shadow .15s,background .15s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px rgba(30,54,47,.12)}
+.primary{background:#29483f;color:#fff}
+.primary:hover:not(:disabled){background:#203c35}
+.secondary{background:#edf0e9;color:#344a40}
+.survey-top{background:var(--paper);border:1px solid #e3e4da;border-radius:18px;padding:23px 26px 16px;box-shadow:0 8px 25px rgba(49,57,47,.04)}
+.survey-top h2{font-family:Georgia,"Times New Roman",serif;font-size:29px}
+.page-pill{background:#edf1e9;color:#395449;border:1px solid #e0e7dc}
+.progress{height:9px;background:#e6e8df;border-radius:30px;margin-top:17px}
+.progress>i{background:linear-gradient(90deg,#6e8c78,#b58a60);border-radius:30px}
+.q{background:var(--paper);border:1px solid #e5e5dc;border-radius:15px;padding:18px 19px;margin:11px 0;box-shadow:0 4px 14px rgba(49,57,47,.025)}
+.qtext{font-size:15px;line-height:1.65;color:#303d37}
+.choice{background:#fffefa;border:1px solid #dfe3da;color:#5b6961;border-radius:11px;min-height:48px;font-size:12px;line-height:1.35;padding:8px 5px}
+.choice input{accent-color:#426b58}
+.choice:has(input:checked){background:#edf3ed;border-color:#587b65;color:#29483c;box-shadow:inset 0 0 0 1px #78917b}
+.choice:focus-within{outline:2px solid rgba(88,123,101,.3);outline-offset:2px}
+.actions{gap:12px;margin-top:22px}
+.actions button{min-height:46px;padding:12px 21px}
+.result>.card:first-child{background:linear-gradient(145deg,#fffefa,#f7f6ef)}
+.result>.card:first-child h2{font-size:clamp(29px,5vw,38px)}
+.score-guide>div{background:#f4f5ee;border:1px solid #e6e8dd;border-radius:13px;padding:13px}
+.score-guide strong{color:#3e584b}
+.report-summary{background:linear-gradient(145deg,#eef2eb,#f8f7f0);border:1px solid #e1e6dc;border-radius:18px;padding:23px;margin:18px 0}
+.report-summary h2{font-size:29px}
+.summary-group{padding-top:12px;border-top:1px solid #e0e5dc}
+.summary-group strong{color:#415a4d}
+.summary-group li{padding:3px 0;line-height:1.6}
+#reportContent>.card{position:relative;overflow:hidden;padding:30px 32px}
+#reportContent>.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#a87950,#6e8c78)}
+#reportContent>.card>h2{font-size:clamp(25px,4vw,32px);margin:7px 0 9px}
+.facet{padding:20px 0;border-top:1px solid #e9e8e0}
+.score-row strong{font-size:16px;color:#354b41}
+.score{font-family:Georgia,"Times New Roman",serif;font-size:29px;color:#29483f}
+.meter{height:9px;background:#e9ece4;border-radius:30px;margin:9px 0 12px}
+.meter i{background:linear-gradient(90deg,#6e8c78,#b58a60);border-radius:30px}
+.facet-desc{font-size:13px;line-height:1.7;color:#79837c}
+.profile-level{background:#edf2eb;color:#48634f;border:1px solid #e0e8dd;padding:6px 11px}
+.profile-text{font-size:15px;color:#344a40;line-height:1.75;margin:8px 0 14px}
+.profile-columns{gap:12px}
+.profile-columns>div{background:#f7f6f0;border:1px solid #ebe9df;border-radius:13px;padding:15px}
+.profile-columns>div:first-child{background:#f0f4ed;border-color:#e2e9df}
+.profile-columns strong{color:#49634f;letter-spacing:.01em}
+.profile-columns p{font-size:13px;line-height:1.7;color:#606d64}
+.dimension-reflection{background:#f7f4ec;border:1px solid #ebe4d7;border-radius:15px;padding:19px 21px;margin-top:21px}
+.dimension-reflection h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:21px;color:#594b3e}
+.dimension-reflection ol{line-height:1.75;color:#625e55}
+.consult-card{background:linear-gradient(135deg,#203d37,#34574b);border:0;color:#f8f6ed;box-shadow:0 14px 32px rgba(32,61,55,.14)}
+.consult-card .eyebrow-dark{color:#d8bd99}
+.consult-card h2{color:#fffaf0;font-size:clamp(27px,4vw,34px)}
+.consult-card p{color:#e1e8df;line-height:1.75}
+.consult-card .small{color:#c8d4ca}
+.consult-sign{color:#fff2dc}
+.consult-sign span{color:#d1ded3}
+.result>.card:last-of-type{background:#fffefa}
+.reflection{padding:13px 0;color:#47584e}
+.footer{color:#8a9188;letter-spacing:.04em;padding-top:12px}
+@media(max-width:600px){
+ .wrap{padding:16px 12px 48px}.hero{padding:33px 24px 32px;border-radius:22px;margin-bottom:16px}.hero h1{font-size:47px}.hero p{font-size:15px}
+ .card{padding:20px 17px;border-radius:17px}.intro-card{padding:23px 19px}.intro-card>h2{font-size:29px}.intro-lead{font-size:15px}.brand-panel{padding:18px 18px 18px 21px}
+ .survey-top{padding:18px 17px 14px}.survey-top h2{font-size:25px}.q{padding:15px 12px}.choice{min-height:64px;font-size:11px;padding:8px 3px}
+ #reportContent>.card{padding:23px 19px 22px 21px}.score{font-size:26px}.profile-columns{grid-template-columns:1fr}.dimension-reflection{padding:16px}
+}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0}.hero{border-radius:0;box-shadow:none}.card{box-shadow:none}.consult-card{background:#29483f!important}
+}
+</style></head>
+<body><main class="wrap">
+<header class="hero"><div class="eyebrow">Pemetaan diri</div><h1>Personal<br>Blueprint</h1><p>Kenali kecenderungan dirimu dalam berpikir, merasakan, bertindak, dan membangun hubungan.</p></header>
+<section id="intro" class="card intro-card">
+<div class="eyebrow-dark">Sebuah ruang untuk mengenali diri</div>
+<h2>Kamu mungkin sudah lama menjalani hidup. Tapi, seberapa jauh kamu benar-benar memahami pola dirimu sendiri?</h2>
+<p class="intro-lead">Personal Blueprint mengajakmu berhenti sejenak untuk melihat bagaimana kamu berpikir, merasakan, bertindak, dan membangun hubungan dengan orang lain.</p>
+<div class="intro-section"><h3>Apa yang akan kita lakukan?</h3><p>Kamu akan menjawab serangkaian pertanyaan sederhana tentang kebiasaan dan kecenderunganmu dalam kehidupan sehari-hari. Tidak ada jawaban benar atau salah. Ini bukan ujian untuk menentukan apakah dirimu baik atau buruk.</p></div>
+<div class="intro-section"><h3>Apa tujuannya?</h3><p>Tujuannya adalah membantumu mengenali pola yang mungkin selama ini berjalan secara otomatis: bagaimana kamu mengambil keputusan, merespons emosi, menjaga komitmen, menghadapi orang lain, dan menyikapi situasi yang berubah.</p></div>
+<div class="intro-section"><h3>Apa yang akan kamu dapatkan?</h3><ul class="benefit-list"><li>Gambaran kecenderungan kepribadian dan karakter.</li><li>Pemahaman tentang pola berpikir dan pengambilan keputusan.</li><li>Gambaran cara mengelola serta mengekspresikan emosi.</li><li>Pemetaan kebiasaan, pengendalian diri, dan konsistensi perilaku.</li><li>Pemahaman tentang cara membangun hubungan dan menghadapi konflik.</li><li>Penjelasan untuk setiap skor, termasuk arti dan kecenderungan yang tercermin dari jawabanmu.</li></ul></div>
+<div class="intro-section"><h3>Apa yang mungkin berubah setelah kamu mengenali diri?</h3><p>Kamu mungkin mulai menyadari pola yang sebelumnya sulit kamu beri nama. Kamu bisa lebih memahami mengapa situasi tertentu terasa berat, mengapa respons tertentu terus berulang, atau mengapa kamu memiliki kebutuhan yang berbeda dari orang lain.</p><p>Pemahaman diri tidak otomatis mengubah hidup dalam semalam. Namun, ketika pola mulai terlihat, kamu memiliki kesempatan lebih besar untuk menentukan respons dan pilihan dengan lebih sadar.</p></div>
+<div class="brand-panel"><div class="eyebrow-dark">Tentang Personal Blueprint</div><p>Personal Blueprint dikembangkan sebagai ruang pengenalan diri dari <strong>Surya Pratama</strong> — hipnoterapis, penulis, dan pemikir, dengan sertifikasi di bidang <strong>CBT, Life Coaching, dan NLP</strong>. Berangkat dari ketertarikan pada psikologi dan refleksi tentang pengalaman manusia, proyek ini mengajakmu melihat diri dengan lebih jujur, tanpa terburu-buru memberi label.</p><div class="brand-sign">Surya Pratama <span>Hipnoterapis · Penulis · Pemikir<br>Bersertifikasi CBT · Life Coaching · NLP</span></div></div>
+<label class="field"><span>Nama panggilan <span class="muted small">(opsional)</span></span><input id="personName" maxlength="60" placeholder="Nama panggilan"></label>
+<div class="start-meta"><strong>69 pertanyaan</strong><span>5 halaman</span><span>± 10–15 menit</span></div>
+<div class="notice">Jawaban diproses langsung di perangkat ini dan tidak dikirim ke server. Jika halaman tertutup, progres akan tersimpan sementara di browser pada perangkat yang sama. Hapus progres dengan memilih “Isi ulang” setelah melihat hasil. Hasil Personal Blueprint adalah bahan refleksi untuk mengenali kecenderungan diri, bukan diagnosis atau penilaian mutlak tentang dirimu.</div><p id="savedProgressNote" class="saved-note" aria-live="polite"></p>
+<div class="actions"><button class="primary" id="startBtn">Mulai mengenali diri</button></div></section>
+<section id="survey" class="hidden"><div class="survey-top"><div><div class="eyebrow-dark" id="pageCount"></div><h2 id="pageTitle">Kenali dirimu lewat beberapa pertanyaan</h2><p class="muted small">Pilih jawaban yang paling sesuai dengan kebiasaanmu. Jawab spontan dan jujur.</p></div><div class="page-pill" id="pageNumber">1 / 5</div></div><div class="progress"><i id="progressBar"></i></div><div class="small muted" id="progressText"></div><div id="questionArea"></div><div class="actions"><button class="secondary" id="backBtn">Kembali</button><button class="primary" id="nextBtn">Lanjut</button></div></section>
+<section id="result" class="hidden result"><div class="card"><div class="eyebrow-dark">Laporan pemetaan diri</div><h2 id="reportTitle">Personal Blueprint</h2><p class="small muted" id="reportDate"></p><p>Berikut gambaran kecenderungan yang muncul dari jawabanmu. Setiap dimensi menjelaskan area yang dipetakan, lalu setiap bab menguraikan arti aspek tersebut, kecenderunganmu, potensi kelebihan, dan hal yang perlu diperhatikan. Setiap skor dibaca secara terpisah; tidak ada satu angka yang mewakili keseluruhan dirimu.</p><div class="notice">Skor adalah ringkasan kecenderungan berdasarkan jawabanmu, bukan diagnosis, ukuran nilai diri, atau perbandingan dengan populasi. Kelebihan dan hal yang perlu diperhatikan merupakan kemungkinan yang berkaitan dengan kecenderungan tersebut, bukan kepastian tentang dirimu.</div><div class="score-guide"><div><strong>1,0–2,5 · Relatif rendah</strong><span>Kecenderungan ini lebih jarang tercermin dalam jawabanmu.</span></div><div><strong>2,6–3,4 · Situasional</strong><span>Jawaban menunjukkan campuran; pola dapat berubah menurut konteks.</span></div><div><strong>3,5–5,0 · Relatif kuat</strong><span>Kecenderungan ini lebih sering tercermin dalam jawabanmu.</span></div></div><p class="small muted">Rentang ini membantu membaca jawaban dalam kuesioner ini, bukan batas klinis atau standar untuk membandingkan dirimu dengan orang lain.</p></div><div id="reportSummary"></div><div id="reportContent"></div>
+<div class="card consult-card"><div class="eyebrow-dark">Jika ingin mendalami hasilnya</div><h2>Memahami diri bisa menjadi awal dari perubahan.</h2><p>Personal Blueprint membantumu melihat pola yang mungkin selama ini berjalan tanpa disadari. Jika ada bagian yang ingin kamu pahami lebih dalam atau kamu ingin membicarakan situasi yang sedang dihadapi, kamu dapat mempertimbangkan <strong>Konsultasi Reflektif bersama Surya Pratama</strong>.</p><p class="small muted">Sesi ini bersifat pilihan. Kamu tetap dapat menggunakan laporan Personal Blueprint secara mandiri.</p><div class="consult-sign">Surya Pratama <span>· Konsultasi Reflektif & Pengembangan Diri</span></div></div><div class="card"><h2>Ruang refleksi</h2><div class="reflection"><strong>Bagian mana yang paling terasa menggambarkan dirimu?</strong></div><div class="reflection"><strong>Bagian mana yang terasa kurang sesuai dengan pengalamanmu?</strong></div><div class="reflection"><strong>Dalam situasi seperti apa pola dirimu biasanya berubah?</strong></div><p class="small muted">Kamu tidak harus mengubah semua hal yang muncul dalam laporan. Memahami pola diri adalah titik awal untuk menentukan sendiri apa yang bermakna bagimu.</p><div class="actions"><button class="primary" id="printBtn">Cetak / simpan PDF</button><button class="secondary" id="restartBtn">Isi ulang</button></div></div><div class="footer">Personal Blueprint · Kenali pola dirimu</div></section>
+</main>
+<script>
+const SCALE=["Sangat<br>tidak sesuai","Tidak<br>sesuai","Kadang<br>sesuai","Sesuai","Sangat<br>sesuai"];
+// Each item: [statement, reverseScored]. All items are original wording for this exploratory profile.
+const D=[
+{title:"Kepribadian dan karakter",desc:"Dimensi ini melihat kecenderungan umum dalam menyikapi pengalaman baru, mengatur tanggung jawab, berinteraksi, mempertimbangkan orang lain, dan menghadapi tekanan. Ini menggambarkan pola, bukan label tetap tentang kepribadianmu.",facets:[
+{name:"Keterbukaan terhadap pengalaman",desc:"Ketertarikan pada gagasan, pengalaman, dan sudut pandang baru.",items:[
+["Saya tertarik mempelajari gagasan yang belum pernah saya temui.",false],["Saya menikmati percakapan yang membuat saya mempertimbangkan sudut pandang baru.",false],["Saya senang mencoba pendekatan berbeda ketika cara lama tidak memberi hasil.",false],["Saya lebih memilih kegiatan yang sudah saya kenal daripada mencoba pengalaman baru.",true],["Saya sering tertarik pada pertanyaan atau topik yang tidak memiliki jawaban sederhana.",false]]},
+{name:"Kehati-hatian dan tanggung jawab",desc:"Kecenderungan merencanakan, menuntaskan tugas, dan menjaga komitmen.",items:[
+["Saya berusaha menyelesaikan tugas yang sudah saya mulai.",false],["Sebelum bertindak, saya biasanya memikirkan langkah yang perlu dilakukan.",false],["Saya dapat menjaga usaha meskipun tugas terasa membosankan.",false],["Saya sering menunda hal penting sampai waktunya hampir habis.",true],["Saya berusaha menepati komitmen yang telah saya buat.",false]]},
+{name:"Ekstraversi",desc:"Kenyamanan dalam interaksi sosial, ekspresi, dan aktivitas bersama orang lain.",items:[
+["Saya mudah memulai percakapan dalam situasi sosial.",false],["Saya menikmati kegiatan yang melibatkan banyak orang.",false],["Saya cukup nyaman menyampaikan pendapat di dalam kelompok.",false],["Saya lebih memilih kegiatan yang tenang daripada kegiatan yang banyak melibatkan interaksi sosial.",true],["Saya senang bertemu dan mengenal orang baru.",false]]},
+{name:"Keramahan dan orientasi sosial",desc:"Kecenderungan mempertimbangkan orang lain, bekerja sama, dan menjaga hubungan.",items:[
+["Saya berusaha memahami alasan di balik sikap orang lain.",false],["Saya bersedia membantu ketika orang lain membutuhkan bantuan yang wajar.",false],["Saya tetap berusaha menghormati orang yang berbeda pendapat dengan saya.",false],["Dalam bekerja sama, saya cenderung mengabaikan kebutuhan orang lain jika berbeda dari keinginan saya.",true],["Saya memperhatikan bagaimana perkataan saya dapat memengaruhi orang lain.",false]]},
+{name:"Kestabilan emosi",desc:"Kecenderungan menghadapi tekanan, kekhawatiran, dan perubahan suasana hati.",items:[
+["Saya biasanya dapat menenangkan diri setelah mengalami kejadian yang mengganggu.",false],["Saya sering mengkhawatirkan sesuatu bahkan ketika belum ada tanda bahwa hal itu akan terjadi.",true],["Ketika menghadapi tekanan, saya masih dapat berpikir cukup jernih.",false],["Perubahan kecil dalam situasi dapat membuat suasana hati saya terganggu cukup lama.",true],["Saya dapat menerima ketidakpastian tanpa terus-menerus memikirkannya.",false]]}]},
+{title:"Pola berpikir dan pengambilan keputusan",desc:"Dimensi ini mengukur bagaimana kamu mempertimbangkan beberapa kemungkinan, menilai pilihan, serta memandang kemampuan diri ketika menghadapi persoalan yang sulit.",facets:[
+{name:"Melihat alternatif",desc:"Kecenderungan mempertimbangkan lebih dari satu penjelasan atau jalan keluar.",items:[
+["Ketika menghadapi masalah, saya dapat memikirkan beberapa kemungkinan penyelesaian.",false],["Saya bersedia mengubah pendapat ketika menemukan informasi yang lebih meyakinkan.",false],["Saya dapat melihat suatu persoalan dari sudut pandang orang lain.",false],["Ketika satu cara tidak berhasil, saya cenderung tetap menggunakan cara tersebut.",true]]},
+{name:"Menghadapi situasi sulit",desc:"Keyakinan untuk mengurai persoalan dan menentukan langkah ketika keadaan tidak ideal.",items:[
+["Saya dapat memilah bagian persoalan yang masih bisa saya kendalikan.",false],["Saya mampu menentukan langkah meskipun belum memiliki seluruh informasi.",false],["Ketika menghadapi situasi rumit, saya dapat memecahnya menjadi bagian yang lebih sederhana.",false],["Saya sering merasa buntu ketika rencana yang sudah dibuat tidak berjalan sesuai harapan.",true]]}]},
+{title:"Pola emosi",desc:"Dimensi ini mengukur bagaimana kamu mengenali emosi, mengelola reaksi, serta menyampaikan perasaan dengan mempertimbangkan situasi dan rasa aman.",facets:[
+{name:"Pemahaman dan pengelolaan emosi",desc:"Kecenderungan mengenali perasaan dan memberi jeda sebelum merespons.",items:[
+["Saya berusaha mengenali perasaan yang muncul sebelum bereaksi.",false],["Ketika mengalami emosi kuat, saya mencoba memahami apa yang memicunya.",false],["Saya dapat mengambil jeda ketika merasa tersinggung atau marah.",false],["Saya sering bereaksi mengikuti emosi sebelum memikirkan akibatnya.",true]]},
+{name:"Ekspresi emosi secara terarah",desc:"Kecenderungan menyampaikan perasaan dengan mempertimbangkan waktu, situasi, dan rasa aman.",items:[
+["Saya dapat menyampaikan perasaan kepada orang yang saya percaya.",false],["Saya sering menyembunyikan perasaan agar orang lain tidak mengetahuinya.",true],["Saya merasa harus terlihat baik-baik saja meskipun sedang mengalami tekanan.",true],["Saya dapat memilih waktu dan cara yang tepat untuk mengungkapkan perasaan.",false]]}]},
+{title:"Pola perilaku",desc:"Dimensi ini mengukur bagaimana kamu mengelola dorongan sesaat, mengambil inisiatif, dan mempertahankan tindakan menuju tujuan.",facets:[
+{name:"Pengendalian diri",desc:"Kecenderungan menahan dorongan sesaat ketika ada tujuan atau tanggung jawab yang lebih penting.",items:[
+["Saya dapat menunda kesenangan sesaat demi menyelesaikan hal yang lebih penting.",false],["Saya sering melakukan sesuatu secara spontan lalu menyesalinya.",true],["Saya mampu berhenti sejenak sebelum mengikuti dorongan yang kuat.",false],["Saya mudah terdistraksi oleh hal yang lebih menarik daripada pekerjaan yang sedang saya lakukan.",true]]},
+{name:"Inisiatif dan konsistensi",desc:"Kecenderungan memulai, melanjutkan, dan menjaga tindakan menuju tujuan.",items:[
+["Saya dapat memulai pekerjaan tanpa harus menunggu suasana hati yang tepat.",false],["Saya berusaha mempertahankan kebiasaan yang sudah saya anggap penting.",false],["Ketika semangat awal berkurang, saya sering meninggalkan hal yang sedang saya kerjakan.",true],["Saya membagi tujuan besar menjadi langkah-langkah yang lebih mudah dilakukan.",false]]}]},
+{title:"Pola interpersonal dan hubungan",desc:"Dimensi ini melihat cara kamu memulai dan menjaga hubungan, menyampaikan kebutuhan, memberi dukungan, membuka diri, serta merespons perbedaan dan konflik.",facets:[
+{name:"Memulai dan membangun hubungan",desc:"Kenyamanan membuka interaksi dan mengembangkan kedekatan.",items:[
+["Saya dapat memulai percakapan dengan orang yang baru saya kenal.",false],["Saya berusaha menjaga hubungan dengan orang-orang yang berarti bagi saya.",false],["Saya merasa cukup nyaman membangun kedekatan dengan orang lain secara bertahap.",false],["Saya cenderung menunggu orang lain memulai interaksi terlebih dahulu.",true]]},
+{name:"Asertivitas dan batas pribadi",desc:"Kemampuan menyampaikan pendapat, kebutuhan, dan batasan secara jelas serta hormat.",items:[
+["Saya dapat mengatakan tidak ketika suatu permintaan melampaui kemampuan saya.",false],["Saya mampu menyampaikan ketidaksetujuan tanpa merendahkan orang lain.",false],["Saya sering menyetujui sesuatu meskipun sebenarnya keberatan.",true],["Saya dapat menjelaskan kebutuhan pribadi tanpa merasa harus selalu meminta maaf.",false]]},
+{name:"Dukungan emosional",desc:"Cara hadir dan merespons ketika orang lain sedang mengalami kesulitan.",items:[
+["Ketika seseorang bercerita, saya berusaha mendengarkan sebelum memberi saran.",false],["Saya berusaha memahami perasaan seseorang meskipun belum pernah mengalami hal serupa.",false],["Saya dapat menunjukkan perhatian ketika orang terdekat sedang mengalami kesulitan.",false],["Saya terkadang terlalu cepat memberikan solusi sebelum memahami apa yang sebenarnya dibutuhkan orang lain.",true]]},
+{name:"Keterbukaan diri",desc:"Kenyamanan membagikan pengalaman atau perasaan pribadi ketika kepercayaan terbentuk.",items:[
+["Saya dapat menceritakan pengalaman pribadi kepada orang yang sudah saya percaya.",false],["Saya bersedia membicarakan hal yang sedang membebani pikiran saya dengan orang terdekat.",false],["Saya cenderung menutup diri meskipun berada bersama orang yang cukup dekat.",true],["Setelah kepercayaan terbentuk, saya cukup nyaman membagikan hal pribadi.",false]]},
+{name:"Pengelolaan konflik",desc:"Kecenderungan menghadapi perbedaan dan mencari penyelesaian.",items:[
+["Ketika terjadi konflik, saya berusaha membahas persoalannya tanpa menyerang pribadi.",false],["Saya dapat mendengarkan penjelasan orang lain meskipun sedang tidak setuju.",false],["Saya cenderung menghindari pembicaraan penting karena khawatir terjadi pertengkaran.",true],["Setelah terjadi perselisihan, saya berusaha mencari jalan untuk memperbaiki komunikasi.",false]]}]}
+];
+const STORAGE_KEY='personalBlueprintProgressV13';let current=0,answers={};try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&saved.answers&&typeof saved.answers==='object'){answers=saved.answers;current=Math.max(0,Math.min(Number(saved.current)||0,4));}}catch(e){}const all=[];D.forEach((d,di)=>d.facets.forEach((f,fi)=>f.items.forEach((it,ii)=>all.push({di,fi,ii}))));
+const $=id=>document.getElementById(id);const key=(di,fi,ii)=>`${di}-${fi}-${ii}`;
+const PAGE_SIZE=15;
+const pages=Array.from({length:Math.ceil(all.length/PAGE_SIZE)},(_,i)=>all.slice(i*PAGE_SIZE,(i+1)*PAGE_SIZE));
+function answeredOnPage(){return pages[current].filter(x=>answers[key(x.di,x.fi,x.ii)]!==undefined).length}
+function render(){
+ const page=pages[current];
+ $('pageCount').textContent=`BAGIAN ${current+1} DARI ${pages.length}`;
+ $('pageTitle').textContent=current===pages.length-1?'Satu langkah lagi untuk melihat hasilmu':'Jawablah sesuai dengan dirimu';
+ $('pageNumber').textContent=`${current+1} / ${pages.length}`;
+ const completed=pages.slice(0,current).reduce((n,p)=>n+p.length,0)+answeredOnPage();
+ $('progressBar').style.width=(completed/all.length*100)+'%';
+ $('progressText').textContent=`${completed} dari ${all.length} pertanyaan terjawab`;
+ let out='';
+ page.forEach((x,idx)=>{
+  const f=D[x.di].facets[x.fi],it=f.items[x.ii],k=key(x.di,x.fi,x.ii),number=current*PAGE_SIZE+idx+1;
+  out+=`<div class="q"><div class="qtext">${number}. ${it[0]}</div><div class="choices">`;
+  SCALE.forEach((lab,i)=>{const v=i+1;out+=`<label class="choice" title="${v} — ${lab}"><input type="radio" name="${k}" value="${v}" ${answers[k]===v?'checked':''} aria-label="${v} — ${lab}"><span class="choice-num">${v}</span><span class="choice-label">${lab}</span></label>`});
+  out+='</div></div>';
+ });
+ $('questionArea').innerHTML=out;
+ $('backBtn').disabled=current===0;
+ $('nextBtn').textContent=current===pages.length-1?'Lihat hasil':'Lanjut';
+ $('questionArea').querySelectorAll('input[type=radio]').forEach(el=>el.addEventListener('change',e=>{
+  const [di,fi,ii]=e.target.name.split('-').map(Number);answers[key(di,fi,ii)]=Number(e.target.value);saveProgress();
+  const n=pages.slice(0,current).reduce((a,p)=>a+p.length,0)+answeredOnPage();$('progressBar').style.width=(n/all.length*100)+'%';$('progressText').textContent=`${n} dari ${all.length} pertanyaan terjawab`;
+ }));
+}
+function saveProgress(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({answers,current,updatedAt:Date.now()}));}catch(e){}}
+function start(){ $('intro').classList.add('hidden');$('survey').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'});}
+function move(delta){if(delta>0&&answeredOnPage()!==pages[current].length){alert('Masih ada pertanyaan yang belum dijawab pada halaman ini.');return;}current+=delta;if(current<0)current=0;if(current>=pages.length){showReport();return;}saveProgress();render();window.scrollTo({top:0,behavior:'smooth'});}
+function getScores(di,fi){const f=D[di].facets[fi];return f.items.map((it,ii)=>{const v=answers[key(di,fi,ii)];return it[1]?6-v:v;});}
+function average(a){return a.reduce((x,y)=>x+y,0)/a.length;}
+function describe(score){
+ if(score<2.5)return 'Jawabanmu lebih sering berada pada sisi yang kurang menggambarkan kecenderungan ini. Ini bukan kekurangan; pola tersebut dapat sesuai dengan kebutuhan, pilihan, atau situasi hidupmu.';
+ if(score<3.5)return 'Jawabanmu menunjukkan campuran respons. Kecenderungan ini mungkin muncul pada situasi tertentu, tetapi tidak selalu menjadi pola yang dominan.';
+ return 'Jawabanmu lebih sering menggambarkan kecenderungan ini. Pola ini tampak cukup menonjol dalam cara kamu merespons situasi sehari-hari.';
+}
+const profiles=[
+ [
+  {high:['Kamu cenderung tertarik pada ide, pengalaman, dan sudut pandang baru.','Rasa ingin tahu dan keluwesan melihat kemungkinan dapat membantumu belajar serta menemukan pendekatan yang tidak terpikirkan sebelumnya.','Terlalu banyak mengeksplorasi kemungkinan dapat membuat fokus atau keputusan tertunda.'],low:['Kamu cenderung menyukai hal yang sudah dikenal dan pendekatan yang lebih teruji.','Konsistensi dan fokus pada hal konkret dapat membuatmu praktis serta tidak mudah terdistraksi oleh setiap hal baru.','Kesempatan belajar atau pilihan alternatif bisa terlewat ketika perubahan terlalu cepat ditolak.']},
+  {high:['Kamu cenderung terencana, bertanggung jawab, dan berusaha menuntaskan hal yang dimulai.','Keteraturan dan komitmen dapat membuatmu dapat diandalkan serta mampu menjaga tujuan jangka panjang.','Standar yang terlalu tinggi atau kebutuhan untuk mengendalikan semua detail dapat membuatmu kaku dan mudah terbebani.'],low:['Kamu cenderung lebih spontan dan tidak selalu mengikat diri pada rencana yang rinci.','Fleksibilitas dapat membantumu menyesuaikan diri ketika keadaan berubah.','Tugas penting, tenggat, atau komitmen bisa lebih mudah terabaikan jika tidak dibuatkan struktur yang membantu.']},
+  {high:['Kamu cenderung memperoleh energi dari interaksi sosial dan lebih nyaman terlibat dalam kegiatan bersama.','Kemudahan membuka percakapan dan menyampaikan gagasan dapat membantumu membangun jejaring serta mengambil peran dalam kelompok.','Kamu mungkin perlu memberi ruang bagi orang lain dan menyadari kapan dirimu membutuhkan jeda.'],low:['Kamu cenderung lebih nyaman dengan suasana tenang, interaksi terbatas, atau waktu sendiri.','Kemandirian dan kemampuan menikmati ruang pribadi dapat membantumu fokus serta memulihkan energi.','Kebutuhan untuk menarik diri kadang dapat membuat peluang berinteraksi atau menyampaikan pendapat terlewat.']},
+  {high:['Kamu cenderung mempertimbangkan perasaan dan kebutuhan orang lain serta menjaga kerja sama.','Empati dan sikap kooperatif dapat membuat orang merasa dihargai dan memudahkan hubungan yang saling mendukung.','Keinginan menjaga keharmonisan bisa membuat kebutuhan atau batas pribadimu kurang diperhatikan.'],low:['Kamu cenderung lebih mengutamakan pendapat, kebutuhan, atau penilaian pribadi ketika berinteraksi.','Kemandirian sikap dapat membantumu tegas dan tidak mudah mengikuti tekanan kelompok.','Jika kurang disertai pertimbangan terhadap orang lain, ketegasan dapat terasa sebagai sikap kurang peka atau sulit bekerja sama.']},
+  {high:['Jawabanmu menunjukkan kecenderungan lebih mampu menjaga kestabilan saat menghadapi tekanan dan ketidakpastian.','Ketenangan relatif dapat membantumu berpikir jernih dan tidak mudah terbawa reaksi sesaat.','Kamu tetap perlu memberi ruang pada emosi; terlihat tenang bukan berarti semua beban sudah terselesaikan.'],low:['Jawabanmu menunjukkan bahwa tekanan, kekhawatiran, atau perubahan suasana hati mungkin lebih mudah memengaruhimu.','Kepekaan terhadap perubahan dapat membuatmu cepat menangkap hal yang terasa tidak aman atau perlu diperhatikan.','Pikiran yang terus mengantisipasi kemungkinan buruk dapat menguras energi dan mengganggu kejernihan saat mengambil keputusan.']}
+ ],
+ [
+  {high:['Kamu cenderung mampu melihat lebih dari satu penjelasan atau jalan keluar sebelum menentukan pilihan.','Keluwesan berpikir membantumu mempertimbangkan sudut pandang berbeda dan tidak terpaku pada satu solusi.','Terlalu lama membandingkan alternatif dapat membuat keputusan tertunda.'],low:['Kamu cenderung memilih penjelasan atau cara penyelesaian yang lebih langsung dan familiar.','Fokus pada satu pendekatan dapat membuat keputusan lebih cepat dan sederhana.','Pilihan yang terlalu cepat mengerucut dapat membuat alternatif yang lebih sesuai tidak sempat dipertimbangkan.']},
+  {high:['Kamu cenderung merasa memiliki kemampuan untuk mengurai masalah dan mencari langkah yang dapat dilakukan dalam situasi sulit.','Keyakinan menghadapi persoalan dapat mendukung ketekunan dan keberanian mengambil tindakan.','Keyakinan yang tinggi perlu tetap disertai penilaian realistis; tidak semua masalah dapat dikendalikan sendiri.'],low:['Kamu mungkin lebih mudah merasa buntu atau ragu ketika menghadapi keadaan yang tidak ideal.','Sikap berhati-hati dapat membuatmu menyadari keterbatasan dan tidak gegabah mengambil risiko.','Keraguan dapat membuat masalah terasa lebih besar dan menghambat langkah kecil yang sebenarnya masih mungkin dilakukan.']}
+ ],
+ [
+  {high:['Kamu cenderung mengenali perasaan dan memberi jeda sebelum menentukan respons.','Kesadaran terhadap emosi dapat membantumu memahami pemicu dan memilih respons yang lebih sesuai.','Terlalu banyak menganalisis perasaan dapat membuatmu terjebak dalam pemikiran berulang.'],low:['Kamu mungkin belum selalu mudah mengenali atau mengurai perasaan sebelum bereaksi.','Respons yang spontan dapat membuatmu cepat bertindak ketika situasi membutuhkan reaksi segera.','Tanpa jeda untuk mengenali emosi, kebutuhan atau pemicu yang sebenarnya bisa luput dan reaksi dapat disesali.']},
+  {high:['Kamu cenderung dapat menyampaikan perasaan dengan mempertimbangkan waktu, situasi, dan rasa aman.','Kemampuan mengatur cara berekspresi dapat membantumu berkomunikasi secara tepat dan menjaga privasi.','Jika terlalu sering menahan ekspresi, orang lain mungkin sulit memahami keadaan atau kebutuhanmu.'],low:['Kamu cenderung lebih terbuka atau spontan dalam menunjukkan perasaan.','Ekspresi yang terbuka dapat membuat orang lain lebih mudah memahami apa yang sedang kamu alami.','Ekspresi spontan yang tidak disesuaikan dengan situasi dapat memicu salah paham atau memperbesar ketegangan.']}
+ ],
+ [
+  {high:['Kamu cenderung mampu menunda dorongan sesaat demi tujuan atau tanggung jawab yang lebih penting.','Pengendalian diri dapat membantumu menjaga prioritas, konsistensi, dan keputusan jangka panjang.','Pengendalian yang terlalu ketat dapat membuatmu sulit menikmati spontanitas atau beristirahat tanpa rasa bersalah.'],low:['Kamu mungkin lebih mudah mengikuti dorongan sesaat atau terdistraksi ketika ada hal yang lebih menarik.','Spontanitas dapat membuatmu responsif terhadap kesempatan dan tidak terlalu kaku pada rencana.','Tujuan jangka panjang dapat terganggu jika dorongan sesaat terlalu sering mengambil alih keputusan.']},
+  {high:['Kamu cenderung lebih mudah memulai tindakan dan menjaga usaha meskipun motivasi berubah.','Inisiatif dan ketekunan dapat membantumu mengubah niat menjadi tindakan nyata.','Dorongan untuk terus bergerak dapat membuatmu memaksakan diri atau sulit berhenti ketika perlu mengevaluasi arah.'],low:['Kamu mungkin membutuhkan waktu, dorongan, atau struktur dari luar untuk memulai dan menjaga tindakan.','Kamu bisa lebih selektif dalam menggunakan energi dan tidak terburu-buru bergerak tanpa pertimbangan.','Rencana dapat berhenti sebagai niat jika langkah awal tidak dibuat sederhana dan terukur.']}
+ ],
+ [
+  {high:['Kamu cenderung nyaman membuka interaksi dan mengembangkan kedekatan secara bertahap.','Kemudahan membangun kontak dapat memperluas dukungan sosial dan membuka kesempatan menjalin hubungan baru.','Terlalu cepat mendekat atau terlalu banyak menjaga hubungan dapat menguras energi dan waktu.'],low:['Kamu cenderung lebih selektif atau membutuhkan waktu sebelum memulai kedekatan.','Kehati-hatian dapat membantumu menjaga batas dan memilih hubungan yang terasa aman serta bermakna.','Jika terlalu menunggu, hubungan atau kesempatan membangun koneksi bisa tidak berkembang.']},
+  {high:['Kamu cenderung mampu menyampaikan kebutuhan, pendapat, dan batas pribadi dengan jelas.','Asertivitas membantu menjaga hubungan yang setara dan mengurangi penumpukan keberatan.','Ketegasan perlu disampaikan dengan mempertimbangkan konteks agar tidak terdengar kaku atau mengabaikan kebutuhan pihak lain.'],low:['Kamu mungkin lebih sulit menyampaikan keberatan atau menolak permintaan yang tidak sesuai kemampuanmu.','Sikap akomodatif dapat membuatmu mudah bekerja sama dan peka terhadap kebutuhan orang lain.','Jika terus mengalah, kebutuhan pribadi dapat terabaikan dan rasa kesal menumpuk.']},
+  {high:['Kamu cenderung berusaha mendengarkan dan memahami kebutuhan emosional orang lain.','Kehadiran yang empatik dapat membuat orang merasa didengar dan tidak sendirian.','Terlalu mengambil tanggung jawab atas perasaan orang lain dapat menguras energi atau mengaburkan batas pribadi.'],low:['Kamu mungkin lebih sering merespons masalah dengan cara praktis atau membutuhkan arahan jelas saat orang lain bercerita.','Orientasi pada solusi dapat membantu ketika orang memang membutuhkan langkah konkret.','Solusi yang diberikan terlalu cepat bisa membuat orang lain merasa belum didengar atau dipahami.']},
+  {high:['Kamu cenderung nyaman membagikan pengalaman dan perasaan ketika kepercayaan terbentuk.','Keterbukaan dapat membantu membangun kedekatan, kejujuran, dan dukungan timbal balik.','Membagikan terlalu banyak sebelum rasa aman terbentuk dapat membuatmu rentan atau menyesal.'],low:['Kamu cenderung menjaga privasi dan lebih berhati-hati membagikan pengalaman pribadi.','Selektivitas dapat melindungi batas pribadi dan membuatmu lebih cermat memilih orang yang dipercaya.','Jika terlalu tertutup, orang terdekat mungkin kesulitan memahami kebutuhan atau keadaanmu.']},
+  {high:['Kamu cenderung bersedia menghadapi perbedaan dan mencari penyelesaian melalui komunikasi.','Kemampuan membahas masalah tanpa menyerang pribadi dapat membantu memperbaiki hubungan setelah konflik.','Keinginan menyelesaikan konflik terlalu cepat dapat membuat emosi atau persoalan mendasar belum sempat dipahami.'],low:['Kamu mungkin cenderung menghindari pembicaraan yang berpotensi memicu konflik atau menunda penyelesaian.','Mengambil jarak dapat mencegah reaksi impulsif ketika suasana sedang panas.','Jika masalah terus dihindari, kesalahpahaman dan kekecewaan dapat menumpuk.']}
+ ]
+];
+function interpret(score,di,fi){
+ const p=profiles[di][fi];
+ if(score>=3.5)return {level:'Kecenderungan relatif kuat',trend:p.high[0],strength:p.high[1],watch:p.high[2]};
+ if(score<=2.5)return {level:'Kecenderungan relatif rendah',trend:p.low[0],strength:p.low[1],watch:p.low[2]};
+ return {level:'Kecenderungan situasional',trend:'Jawabanmu menunjukkan pola yang berada di antara dua kecenderungan. Respons ini mungkin berubah sesuai situasi, orang yang terlibat, tingkat tekanan, atau kebutuhanmu saat itu.',strength:'Kamu mungkin memiliki ruang untuk menyesuaikan respons dengan konteks, tanpa selalu terpaku pada satu cara.',watch:'Perhatikan situasi yang membuat kecenderungan ini menguat atau melemah. Konteks tersebut dapat menjelaskan kapan pola ini membantu dan kapan justru menyulitkan.'};
+}
+const dimensionReflections=[
+ ['Dalam situasi apa karakter atau kebiasaan dasarmu paling terlihat?','Apakah ada sisi dirimu yang berubah ketika berada di lingkungan atau bersama orang yang berbeda?'],
+ ['Ketika menghadapi pilihan sulit, apa yang biasanya paling memengaruhi keputusanmu?','Pernahkah kamu menemukan bahwa cara berpikirmu membantu sekaligus membatasi pilihanmu?'],
+ ['Emosi apa yang paling mudah kamu kenali, dan emosi apa yang cenderung sulit kamu ungkapkan?','Apa yang biasanya terjadi sebelum kamu bereaksi secara emosional?'],
+ ['Kebiasaan apa yang paling membantumu menjaga tujuan?','Dalam kondisi seperti apa konsistensi atau pengendalian diri menjadi lebih sulit?'],
+ ['Bagaimana kamu biasanya menyampaikan kebutuhan ketika berhubungan dengan orang lain?','Apa yang kamu lakukan ketika ada perbedaan atau konflik dengan orang yang penting bagimu?']
+];
+function renderSummary(){
+ const high=[],low=[],middle=[];
+ D.forEach((dim,di)=>dim.facets.forEach((f,fi)=>{const score=average(getScores(di,fi));const label=`${dim.title} — ${f.name}`;if(score>=3.5)high.push(label);else if(score<=2.5)low.push(label);else middle.push(label);}));
+ const list=(items,empty)=>items.length?`<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p class="small muted">${empty}</p>`;
+ $('reportSummary').innerHTML=`<section class="report-summary"><div class="eyebrow-dark">Gambaran awal</div><h2>Benang merah dari jawabanmu</h2><p class="muted">Ringkasan ini mengumpulkan aspek-aspek yang menunjukkan kecenderungan relatif kuat, situasional, atau relatif rendah. Ini bukan skor total dan tidak menentukan keseluruhan kepribadianmu.</p><div class="summary-group"><strong>Aspek yang relatif lebih menonjol</strong>${list(high,'Belum ada aspek yang masuk rentang relatif kuat.')}</div><div class="summary-group"><strong>Aspek yang tampak situasional</strong>${list(middle,'Tidak ada aspek dalam rentang situasional.')}</div><div class="summary-group"><strong>Aspek yang layak kamu amati lebih lanjut</strong>${list(low,'Tidak ada aspek dalam rentang relatif rendah.')}</div></section>`;
+}
+function showReport(){
+ $('survey').classList.add('hidden');$('result').classList.remove('hidden');
+ const name=$('personName').value.trim();$('reportTitle').textContent=name?`Personal Blueprint — ${name}`:'Personal Blueprint';
+ $('reportDate').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ let out='';
+ renderSummary();
+ D.forEach((dim,di)=>{
+  out+=`<section class="card"><div class="eyebrow-dark">DIMENSI ${di+1}</div><h2>${dim.title}</h2><p class="muted">${dim.desc}</p>`;
+  dim.facets.forEach((f,fi)=>{
+   const vals=getScores(di,fi),s=average(vals),pct=s/5*100,profile=interpret(s,di,fi);
+   out+=`<div class="facet"><div class="score-row"><strong>${f.name}</strong><span class="score">${s.toFixed(1)}<span class="small muted"> / 5</span></span></div><div class="meter"><i style="width:${pct}%"></i></div><p class="facet-desc">${f.desc}</p><div class="profile-level">${profile.level}</div><p class="profile-text">${profile.trend}</p><div class="profile-columns"><div><strong>Potensi kelebihan</strong><p>${profile.strength}</p></div><div><strong>Hal yang perlu diperhatikan</strong><p>${profile.watch}</p></div></div></div>`;
+  });
+  const prompts=dimensionReflections[di]||[];out+=`<div class="dimension-reflection"><h3>Ruang refleksi untuk dimensi ini</h3><ol>${prompts.map(q=>`<li>${q}</li>`).join('')}</ol></div>`;
+  out+='</section>';
+ });
+ $('reportContent').innerHTML=out;window.scrollTo({top:0,behavior:'smooth'});
+}
+function restart(){answers={};current=0;try{localStorage.removeItem(STORAGE_KEY);}catch(e){}$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('personName').value='';$('savedProgressNote').textContent='';}
+if(Object.keys(answers).length){$('savedProgressNote').textContent=`Kami menemukan progres tersimpan (${Object.keys(answers).length} dari ${all.length} jawaban). Tekan tombol untuk melanjutkan dari bagian terakhir.`;$('startBtn').textContent='Lanjutkan pengisian';} $('startBtn').addEventListener('click',start);$('backBtn').addEventListener('click',()=>move(-1));$('nextBtn').addEventListener('click',()=>move(1));$('printBtn').addEventListener('click',()=>window.print());$('restartBtn').addEventListener('click',restart);
+</script></body></html>
